@@ -1,0 +1,5 @@
+folder,total_images,classes,per_class,train,valid,test,formats,exact_duplicates,unreadable_files
+Cotton Leaf Disease Dataset with Severity Levels,2588,4,critical:488; healthy:300; mild:900; moderate:900,0,0,0,.jpg:2588,584,0
+long-diseases,999,1,(root):999,0,0,0,.jpeg:25; .png:974,0,0
+rice ninja,470,1,img:470,322,87,61,.jpg:470,97,0
+rice_leaf_diseases,120,3,Bacterial leaf blight:40; Brown spot:40; Leaf smut:40,0,0,0,.jpg:120,0,0
