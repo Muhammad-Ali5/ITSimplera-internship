@@ -2,58 +2,41 @@
 
 **Phase:** Days 6-10  
 **Project:** IT Simplera Crop Disease Assistant  
-**Scope decision:** Text-based agricultural knowledge only. Machine-learning models, image classification, image datasets and image diagnosis are excluded from this project scope.
+**Scope:** Text-based agricultural knowledge for rice, wheat and cotton (18 diseases). Image classification, image datasets, ML training and image diagnosis are excluded by the revised project scope.
 
 ## Goal
 
-Collect and verify lawful, authoritative agricultural sources for rice, wheat and cotton; register source metadata; check disease coverage; identify Pakistan-specific evidence; and document official pesticide-regulatory references.
+Collect authoritative agricultural references, verify disease relevance and source rights, document Pakistan-specific evidence, and preserve official pesticide-regulatory references with provenance.
 
-## Scope
+## Current status (2026-11-29)
 
-- Crops: rice, wheat and cotton.
-- Disease scope: six diseases per crop, 18 total, using the IDs in the project brief.
-- Core approach: curated sources, PDF/HTML ingestion, OCR where needed, Regex normalization, hybrid text retrieval and LangGraph in later phases.
-- No image classifier, no ML training, no image dataset inventory, and no image diagnosis endpoint.
-- The Week 2 Day 9 image-dataset task in the original brief is formally excluded by the project's revised text-only scope. It is not a pending task.
+**Week 2 is structurally prepared, but not fully evidence-accepted.** The CI validator's fixed 61-row expectation was incompatible with the expanded 74-row register; that validator has now been changed to accept a minimum of 60 rows. A fresh Actions run is required to confirm the correction.
 
-## Week 2 files
+### Completed in the repository
 
-| File | Purpose |
-|---|---|
-| `../week-1/knowledge/source_register.csv` | Canonical cumulative source register |
-| `reports/disease_source_coverage.csv` | Disease-to-source metadata coverage report |
-| `scripts/check_coverage.py` | Checks crop-aware metadata coverage against 18 disease IDs |
-| `source_collection_log.csv` | Records source discovery and access status |
-| `week2_source_register_additions.csv` | Staging list requiring row-by-row reconciliation |
-| `dpp_snapshot_log.csv` | Tracks actual official DPP pesticide-list evidence capture |
-| `SHA256SUMS.csv` | Manifest for documents actually downloaded |
-| `fetch_and_hash.py` | Downloads only explicitly approved URLs and records hashes |
-| `RESEARCH_VERIFICATION_REPORT.md` | Research findings, verified citations, gaps and limitations |
+- 61 pre-audit canonical source records were present.
+- 12 research additions were appended as W2V-001 through W2V-012 and remain `in_review`.
+- All 23 staging rows W2S-001 through W2S-023 have explicit dispositions in `staging_reconciliation.csv`. This closes administrative reconciliation only; it does not approve all candidates.
+- Coverage tooling and a disease-to-source report exist for the 18 disease IDs.
+- DPP registered and banned list landing pages and the banned-list PDF URL have been identified.
+- The text-only scope decision is documented. The original Day 9 image dataset task is excluded and is not a pending deliverable.
 
-## Verified repository work
+### Outstanding acceptance gates
 
-- The pre-audit canonical register contained 61 source records and the coverage checker reported at least three metadata associations for all 18 diseases.
-- Twelve additional research records have been appended in the deep-verification branch. Their status remains `in_review` until full bibliographic, scientific and rights checks are completed.
-- Directly inspected sources include IRRI rice disease material, CIMMYT wheat field-identification material, CCRI cotton pathology information, Pakistan Journal of Phytopathology papers, Punjab Agriculture Department alerts, APS Plant Disease reports, PubMed records and AARI-hosted research.
-- Ruff passed on the earlier Week 2 implementation branch. Final branch CI must still be checked.
-- The coverage checker is a metadata test, not proof of scientific correctness, source quality or licence permission.
+1. Complete source-by-source bibliographic, scientific relevance and rights review; do not count discovery leads or general indexes as disease evidence.
+2. Confirm at least three genuinely relevant sources for each disease and at least one Pakistan-specific source per crop through content-level review, not metadata tags alone.
+3. Archive the actual official registered and banned pesticide list files with exact source URLs, capture dates, filenames, file sizes and SHA-256 hashes. The registered spreadsheet direct URL is not yet exposed; the banned PDF is identified but not archived.
+4. Verify the announced DPP-to-NAFSA transition against the Gazette/Ministry instrument and identify the successor authority's current register before any pesticide status is used. The transition is reported for 2026-12-01; do not treat secondary reporting as the legal instrument.
+5. Obtain current Pakistan extension evidence for wheat loose smut and powdery mildew management. Historical/foreign trials are not current Pakistan product advice.
+6. Download only documents whose access and reuse conditions have been checked.
+7. Obtain human review of taxonomy, disease mappings, bibliography, scientific claims and rights.
+8. Re-run coverage and Ruff on this branch and confirm GitHub Actions is green after the validator correction.
 
-## Remaining evidence for sign-off
+## Safety boundary
 
-1. Reconcile all 23 W2S staging records: merge only when title, authors, publication, DOI/URL, crop/disease relevance and access terms are supported; otherwise correct or reject.
-2. Capture the actual current DPP registered and banned pesticide files, with exact linked URL, file name, capture date and SHA-256. A landing-page visit is not a snapshot.
-3. Review each source's licence/access condition and distinguish open access, free-to-read, repository download and permission-restricted content.
-4. Confirm at least one Pakistan-specific source per crop and at least three genuinely relevant sources per disease. Do not count a broad homepage or a disease-agnostic paper as disease evidence.
-5. Obtain current Pakistan extension guidance for wheat loose-smut and powdery-mildew management. Historical studies can support biology or prevalence, not current pesticide advice.
-6. Download and hash only documents whose access and use terms have been checked.
-7. Obtain human review of taxonomy, disease mapping, bibliography and rights.
-8. Run the coverage checker, Ruff and GitHub Actions on this branch.
+No pesticide product or dose is approved by Week 2 research. Chemical advice requires current registration by the competent Pakistani authority and the exact current product label for the crop and target. Never infer or calculate a dose. Viral diseases must not be described as curable with fungicides or bactericides.
 
-## Chemical safety boundary
-
-No pesticide product or dose is approved by this research phase. Chemical recommendations require a current official Pakistan registration check and the exact current product label for the crop and target disease/pest. Never infer, convert or calculate a dose. Viral diseases must not be described as curable with fungicides or bactericides.
-
-## Run locally
+## Local validation
 
 From the repository root:
 
@@ -62,6 +45,18 @@ python week-2/scripts/check_coverage.py
 python -m ruff check week-1 week-2
 ```
 
+The coverage script checks metadata associations only. Its success is not scientific or rights verification.
+
 ## Acceptance decision
 
-Week 2 is **research-expanded but not yet fully evidence-accepted**. It becomes complete when the staging records are reconciled, the actual DPP snapshots are captured, the lawful-access evidence is reviewed, the source coverage is scientifically checked, and CI passes. The image dataset inventory is not part of the revised scope.
+Administrative staging reconciliation: complete.  
+Research expansion: complete for this review.  
+Scientific source and rights acceptance: partial.  
+Official pesticide binary snapshots and hashes: not captured.  
+Final branch CI: pending a fresh run after the validator correction.
+
+Week 2 remains **partially complete** until the acceptance gates above are evidenced.
+
+## Final engineering correction (2026-11-29)
+
+The cumulative source register contains 74 populated records. The Week 1 CI validator still required exactly 61 records, causing the Week 2 workflow to fail before the Week 2 coverage and Ruff steps could execute. The validator has been updated on this branch to require at least 60 records instead of exactly 61. This fixes the identified stale row-count gate; it does not establish scientific source validity. A new GitHub Actions run must confirm the fix.

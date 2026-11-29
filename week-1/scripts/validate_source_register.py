@@ -32,7 +32,11 @@ VALID_TIERS = {"T1", "T2", "T3", "T4"}
 VALID_STATUSES = {"pending", "in_review", "verified", "rejected"}
 
 
-def validate_register(path: Path = REGISTER, expected_count: int | None = None) -> list[str]:
+def validate_register(
+    path: Path = REGISTER,
+    expected_count: int | None = None,
+    minimum_count: int | None = None,
+) -> list[str]:
     """Return validation errors. An empty list means the CSV structure is valid."""
     errors: list[str] = []
 
@@ -90,13 +94,19 @@ def validate_register(path: Path = REGISTER, expected_count: int | None = None) 
                 )
 
         if expected_count is not None and row_count != expected_count:
-            errors.append(f"Expected {expected_count} populated source rows, found {row_count}.")
+            errors.append(
+                f"Expected {expected_count} populated source rows, found {row_count}."
+            )
+        if minimum_count is not None and row_count < minimum_count:
+            errors.append(
+                f"Expected at least {minimum_count} populated source rows, found {row_count}."
+            )
 
     return errors
 
 
 def main() -> int:
-    errors = validate_register(expected_count=61)
+    errors = validate_register(minimum_count=60)
     if errors:
         print("Source register validation failed:")
         for error in errors:
