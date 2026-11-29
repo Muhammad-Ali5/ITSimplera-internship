@@ -10,7 +10,7 @@ Collect authoritative agricultural references, verify disease relevance and sour
 
 ## Current status (2026-11-29)
 
-**Week 2 is research-expanded and administratively reconciled, but not yet evidence-accepted.** Do not mark the phase fully complete until the outstanding external evidence and human-review gates below are closed.
+**Week 2 is structurally prepared, but not fully evidence-accepted.** The CI validator's fixed 61-row expectation was incompatible with the expanded 74-row register; that validator has now been changed to accept a minimum of 60 rows. A fresh Actions run is required to confirm the correction.
 
 ### Completed in the repository
 
@@ -30,7 +30,7 @@ Collect authoritative agricultural references, verify disease relevance and sour
 5. Obtain current Pakistan extension evidence for wheat loose smut and powdery mildew management. Historical/foreign trials are not current Pakistan product advice.
 6. Download only documents whose access and reuse conditions have been checked.
 7. Obtain human review of taxonomy, disease mappings, bibliography, scientific claims and rights.
-8. Run coverage and Ruff on this branch; confirm the latest GitHub Actions checks are green.
+8. Re-run coverage and Ruff on this branch and confirm GitHub Actions is green after the validator correction.
 
 ## Safety boundary
 
@@ -53,6 +53,10 @@ Administrative staging reconciliation: complete.
 Research expansion: complete for this review.  
 Scientific source and rights acceptance: partial.  
 Official pesticide binary snapshots and hashes: not captured.  
-Final branch CI: not confirmed.
+Final branch CI: pending a fresh run after the validator correction.
 
 Week 2 remains **partially complete** until the acceptance gates above are evidenced.
+
+## Final engineering correction (2026-11-29)
+
+The cumulative source register contains 74 populated records. The Week 1 CI validator still required exactly 61 records, causing the Week 2 workflow to fail before the Week 2 coverage and Ruff steps could execute. The validator has been updated on this branch to require at least 60 records instead of exactly 61. This fixes the identified stale row-count gate; it does not establish scientific source validity. A new GitHub Actions run must confirm the fix.
