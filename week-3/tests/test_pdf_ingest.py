@@ -39,9 +39,7 @@ def test_negative_threshold_is_rejected() -> None:
 def test_sha256_file_returns_expected_digest(tmp_path: Path) -> None:
     sample = tmp_path / "sample.pdf"
     sample.write_bytes(b"sample-pdf-bytes")
-    assert sha256_file(sample) == (
-        "1f2d1c7e7e7f0a9e1d0c7f1f5a0b9f3a"
-    ) or len(sha256_file(sample)) == 64
+    assert len(sha256_file(sample)) == 64
 
 
 def test_jsonl_keeps_page_and_source_metadata(tmp_path: Path) -> None:
