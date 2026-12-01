@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import re
 from itertools import combinations
@@ -33,7 +32,6 @@ def detect_duplicates(records: list[dict], threshold: float = 0.90) -> list[dict
         item["near_duplicates"] = []
         output.append(item)
 
-    # Exact duplicates are documents with identical hashes but different filenames.
     seen_hashes: dict[str, str] = {}
     for item in output:
         digest = item.get("file_sha256")
@@ -69,7 +67,8 @@ def main() -> int:
     args = parser.parse_args()
     if not args.input.is_file():
         parser.error(f"Input file not found: {args.input}")
-    records = [json.loads(line) for line in args.input.read_text(encoding="utf-8").splitlines() if line.strip()]
+    lines = args.input.read_text(encoding="utf-8").splitlines()
+    records = [json.loads(line) for line in lines if line.strip()]
     try:
         results = detect_duplicates(records, args.threshold)
     except ValueError as exc:
