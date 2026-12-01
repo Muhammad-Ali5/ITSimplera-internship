@@ -31,7 +31,11 @@ def remove_repeated_margins(records: list[dict], threshold: float = 0.6) -> list
         return []
     candidates = []
     for record in records:
-        lines = [line.strip() for line in record.get("extracted_text", "").splitlines() if line.strip()]
+        lines = [
+            line.strip()
+            for line in record.get("extracted_text", "").splitlines()
+            if line.strip()
+        ]
         candidates.extend(lines[:1] + (lines[-1:] if len(lines) > 1 else []))
     counts = Counter(candidates)
     required = max(2, int(len(records) * threshold + 0.999))
@@ -51,7 +55,8 @@ def remove_repeated_margins(records: list[dict], threshold: float = 0.6) -> list
 
 
 def clean_jsonl(input_path: Path, output_path: Path) -> int:
-    records = [json.loads(line) for line in input_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    lines = input_path.read_text(encoding="utf-8").splitlines()
+    records = [json.loads(line) for line in lines if line.strip()]
     for record in records:
         record["extracted_text"] = clean_text(record.get("extracted_text", ""))
         record["cleaning_applied"] = True
