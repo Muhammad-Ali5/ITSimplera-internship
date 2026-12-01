@@ -2,72 +2,110 @@
 
 **Phase:** Days 11–15  
 **Project:** IT Simplera Crop Disease Assistant  
-**Scope:** text extraction from approved agricultural PDFs and scanned-page OCR preparation for rice, wheat, and cotton.
+**Scope:** Extract text and tables from approved agricultural PDFs for rice, wheat, and cotton, including scanned-page OCR.
 
 ## Scope boundary
 
-This phase processes PDF documents. It does not classify crop photographs, train image models, or diagnose disease from images. OCR is used only to read scanned pages of source documents.
+This phase processes PDF source documents. It does not classify crop photographs, train image models, or diagnose diseases from images. OCR reads text from scanned document pages only.
 
-## Day 11: Native PDF extraction and scan detection
+## Requirements and setup
 
-The first implementation is in `scripts/pdf_ingest.py`.
+- Python 3.11
+- Tesseract OCR 5
+- Tesseract language data: `eng` and `urd`
+- Install Tesseract separately on Windows and ensure its installation folder is on PATH.
 
-- Extracts native text page by page using PyMuPDF.
-- Flags a page for OCR when it has fewer than 50 non-whitespace characters.
-- Records source ID, original filename, SHA-256, page number, crop, disease IDs, source tier, year, and access date.
-- Writes one JSON object per page to JSONL.
-- Does not silently run OCR. OCR is the next step (Day 12).
-
-### Setup (Windows PowerShell)
-
-From the repository root:
+From the repository root in PowerShell:
 
 ```powershell
-py -3.11 -m venv .venv-week3
-.\.venv-week3\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r week-3/requirements-dev.txt
+python -m pip install -r week-3/requirements-dev.txt
+$env:Path += ";C:\Program Files\Tesseract-OCR"
+tesseract --version
+tesseract --list-langs
 ```
 
-### Run Day 11
+The language list must include `eng` and `urd`. If Tesseract is not on PATH, pass `--tesseract-cmd "C:\Program Files\Tesseract-OCR\tesseract.exe"` to the OCR script.
 
-Use a PDF that you are permitted to process and its exact source ID from the Week 2 source register:
+## Day 11: Native PDF extraction
+
+Extracts native text page by page with PyMuPDF, flags pages with fewer than 50 characters for OCR, and writes source/page provenance to JSONL.
 
 ```powershell
-python week-3/scripts/pdf_ingest.py "path\to\source.pdf" --source-id "SOURCE-ID" --crop wheat --diseases W1 W2 --tier T1 --year 2024 --access-date 2026-11-29
+python week-3/scripts/pdf_ingest.py "path\to\source.pdf" --source-id "EXACT-SOURCE-ID" --output week-3/data/extracted/pages.jsonl
 ```
 
-Default output:
+Use the exact source ID and metadata from the Week 2 source register. Do not invent IDs, crop labels, disease IDs, tiers, or dates. Optional flags: `--crop`, `--diseases`, `--tier`, `--year`, `--access-date`.
 
-```text
-week-3/data/extracted/pages.jsonl
-```
+## Day 12: OCR and confidence review
 
-Do not invent source IDs or metadata. Omit optional flags when the register does not provide the value.
-
-### Tests
+The OCR script preserves native text on pages with sufficient text and OCRs pages flagged as scanned. It renders at 300 DPI by default, applies grayscale/denoising/adaptive threshold preprocessing, supports English and Urdu, and flags OCR confidence below 60 for manual review.
 
 ```powershell
-cd week-3
-python -m pytest
-python -m ruff check scripts tests
-cd ..
+python week-3/scripts/ocr_pipeline.py "path\to\source.pdf" --source-id "EXACT-SOURCE-ID" --language eng+urd --output week-3/data/extracted/ocr_pages.jsonl
 ```
 
-## Day 11 acceptance
+Useful options: `--all-pages`, `--dpi 300`, `--minimum-confidence 60`, `--tesseract-cmd "C:\Program Files\Tesseract-OCR\tesseract.exe"`. Do not treat low-confidence text as verified.
 
-- [x] Native PDF text extraction implemented.
-- [x] Scan detector uses the brief's fewer-than-50-character threshold.
-- [x] Per-page source and page metadata included.
-- [x] JSONL output implemented.
-- [ ] Run against a permitted real PDF and inspect the output.
-- [ ] Run tests locally and record actual results.
+## Day 13: Text cleanup
 
-## Days 12–15
+Applies ftfy encoding repair, Unicode NFKC normalization, conservative Urdu kaf/yeh normalization, hyphenated line-break joining, whitespace cleanup, and repeated first/last page-line removal.
 
-- Day 12: Tesseract 5 English/Urdu OCR, OpenCV preprocessing, per-page confidence, and manual review below 60%.
-- Day 13: ftfy, Unicode NFKC, hyphenation, repeated headers/footers, and Urdu character normalization.
-- Day 14: table extraction with pdfplumber/Camelot, exact SHA-256 duplicate detection, and near-duplicate review flags above 0.90 Jaccard similarity.
-- Day 15: manually transcribed sample pages and character error rate (CER) report. Targets: native text CER at most 5%, OCR CER at most 15%.
+```powershell
+python week-3/scripts/text_cleaning.py week-3/data/extracted/ocr_pages.jsonl --output week-3/data/extracted/cleaned_pages.jsonl
+```
 
-Week 3 is not complete until the actual OCR report, cleaning/table/dedup tests, sampled CER measurements, and phase review are evidenced. Never invent accuracy results.
+Review cleaned output against the source PDF, especially Urdu text, chemical names, measurements, and disease names. Cleanup must not change technical meaning.
+
+## Day 14: Table extraction and duplicate detection
+
+Extract PDF tables with pdfplumber into JSONL and Markdown:
+
+```powershell
+python week-3/scripts/table_extract.py "path\to\source.pdf" --source-id "EXACT-SOURCE-ID" --output-dir week-3/data/extracted/tables
+```
+
+Detect exact file-hash duplicates and near-duplicate extracted pages using Jaccard similarity:
+
+```powershell
+python week-3/scripts/deduplicate.py week-3/data/extracted/cleaned_pages.jsonl --output week-3/data/reports/dedup_report.jsonl --threshold 0.90
+```
+
+Near-duplicate matches are review flags, not automatic deletion decisions. Exact duplicates are identified by matching SHA-256 hashes.
+
+## Day 15: Character Error Rate (CER)
+
+Create a UTF-8 reference text file by manually transcribing the corresponding PDF page. Compare it with the OCR text for that same page:
+
+```powershell
+python week-3/scripts/cer.py week-3/data/references/page-01.txt week-3/data/hypotheses/page-01.txt --output week-3/data/reports/cer_page-01.json
+```
+
+CER is Levenshtein edit errors divided by the number of reference characters. Targets from the phase brief:
+- Native PDF text CER: at most 5%.
+- OCR CER: at most 15%.
+
+Report measured results only. Do not use generated sample text as accuracy evidence. Keep reference transcriptions and OCR hypotheses paired to the same page and language.
+
+## Tests and lint
+
+Run from the repository root:
+
+```powershell
+python -m pytest week-3/tests -q
+python -m ruff check week-3/scripts week-3/tests
+```
+
+## Week 3 acceptance checklist
+
+- [x] Day 11 native PDF extraction and scan detection implemented.
+- [x] Day 12 OCR, English/Urdu language selection, preprocessing, confidence, and manual-review flag implemented.
+- [x] Day 13 Unicode/text cleanup and repeated margin-line cleanup implemented.
+- [x] Day 14 PDF table extraction, SHA-256 exact duplicate detection, and Jaccard near-duplicate review implemented.
+- [x] Day 15 CER calculation and JSON report implemented.
+- [ ] Run the complete pipeline on the approved real PDFs and inspect outputs.
+- [ ] Run and record local test and lint results.
+- [ ] Manually transcribe representative English and Urdu pages and record measured CER.
+- [ ] Review low-confidence OCR pages and extracted tables against original PDFs.
+- [ ] Complete phase review with actual evidence.
+
+**Code implementation is not the same as phase validation. Week 3 is complete only when the remaining evidence and review items above are finished.**
