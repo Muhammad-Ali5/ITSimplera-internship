@@ -45,9 +45,15 @@ def to_markdown(table: dict) -> str:
     header = normalized[0]
     separator = ["---"] * width
     body = normalized[1:] if len(normalized) > 1 else []
-    lines = [f"### {table['source_file']} | Page {table['page_number']} | Table {table['table_number']}",
-             "| " + " | ".join(header) + " |",
-             "| " + " | ".join(separator) + " |"]
+    heading = (
+        f"### {table['source_file']} | Page {table['page_number']} "
+        f"| Table {table['table_number']}"
+    )
+    lines = [
+        heading,
+        "| " + " | ".join(header) + " |",
+        "| " + " | ".join(separator) + " |",
+    ]
     lines.extend("| " + " | ".join(row) + " |" for row in body)
     return "\n".join(lines)
 
