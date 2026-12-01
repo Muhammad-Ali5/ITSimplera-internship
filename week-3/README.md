@@ -109,3 +109,22 @@ python -m ruff check week-3/scripts week-3/tests
 - [ ] Complete phase review with actual evidence.
 
 **Code implementation is not the same as phase validation. Week 3 is complete only when the remaining evidence and review items above are finished.**
+
+## Validation evidence (1 December 2026)
+
+A local validation run was completed using the 15-page *Agricultural-Pesticide-Ordinance-Act.pdf* sample. Its source-register entry is `GEN-006` in `week-2/source_register.csv`.
+
+Recorded results from the local run:
+
+- OCR pipeline processed 15 pages and wrote `data/extracted/ordinance.jsonl`.
+- The 15 pages were extracted using the native PDF text layer; no pages were flagged for manual review.
+- Text cleanup processed 15 pages and wrote `data/extracted/ordinance_cleaned.jsonl`.
+- Deduplication checked 15 records; 0 exact duplicates and 0 near-duplicate records were reported.
+- Automated tests: `python -m pytest week-3/tests -q` -> 24 passed.
+- Lint: `python -m ruff check week-3/scripts week-3/tests` -> all checks passed.
+
+### Validation limitations
+
+This sample validates native-text extraction, cleanup, deduplication, tests, and lint. It does **not** demonstrate scanned-page OCR accuracy because all 15 pages used the native text layer. No manually transcribed reference was prepared, so CER is **not measured**. Table extraction has not yet been recorded as validated against this sample. Do not report OCR CER, native-text CER, or table accuracy as measured results until reference data and a reviewed table sample are available.
+
+The code implementation and automated checks are complete. Week 3 has a successful 15-page sample run, with scanned-page OCR/CER and table-output review documented as limitations rather than claimed as completed evidence.
