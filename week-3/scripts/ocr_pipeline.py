@@ -14,7 +14,7 @@ import fitz
 import pytesseract
 from pytesseract import Output
 
-from scripts.pdf_ingest import sha256_file, needs_ocr
+from scripts.pdf_ingest import needs_ocr, sha256_file
 
 
 @dataclass(frozen=True)
@@ -48,10 +48,9 @@ def preprocess_page(page: fitz.Page, dpi: int = 300):
     else:
         image = cv2.cvtColor(image, cv2.COLOR_RGB2GRAY)
     denoised = cv2.medianBlur(image, 3)
-    processed = cv2.adaptiveThreshold(
+    return cv2.adaptiveThreshold(
         denoised, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY, 31, 11
     )
-    return processed
 
 
 def recognize_image(image, language: str = "eng+urd", minimum_confidence: float = 60.0):
@@ -93,15 +92,20 @@ def run_ocr(
         raise FileNotFoundError(f"PDF file not found: {path}")
     if not source_id.strip():
         raise ValueError("source_id must not be empty")
-    if not shutil.which("tesseract") and not Path(pytesseract.pytesseract.tesseract_cmd).is_file():
+    if not shutil.which("tesseract") and not Path(
+        pytesseract.pytesseract.tesseract_cmd
+    ).is_file():
         raise RuntimeError(
-            "Tesseract was not found. Add its installation folder to PATH or use --tesseract-cmd."
+            "Tesseract was not found. Add its installation folder to PATH "
+            "or use --tesseract-cmd."
         )
     available = set(pytesseract.get_languages(config=""))
     requested = set(language.split("+"))
     missing = requested - available
     if missing:
-        raise RuntimeError(f"Tesseract language data missing: {', '.join(sorted(missing))}")
+        raise RuntimeError(
+            f"Tesseract language data missing: {', '.join(sorted(missing))}"
+        )
 
     digest = sha256_file(path)
     records = []
