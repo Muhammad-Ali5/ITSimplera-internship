@@ -59,3 +59,10 @@ def test_all_18_draft_cards_are_present():
     cards = load_cards(path)
     assert len(cards) == 18
     assert len({card["disease_id"] for card in cards}) == 18
+
+
+def test_source_id_without_field_locator_does_not_approve_fact():
+    card = draft_card()
+    card["provenance"]["source_ids"] = ["SRC-001"]
+    card["scientific_name"]["value"] = "Example pathogen"
+    assert any("without source evidence" in error for error in validate_card(card))
