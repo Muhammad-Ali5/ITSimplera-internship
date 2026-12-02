@@ -49,8 +49,8 @@ def validate_card(card: dict[str, Any], require_approved: bool = False) -> list[
         if not isinstance(section, dict):
             errors.append(f"{section_name} must be an object")
             continue
-        # Any populated factual value must have at least one explicit evidence locator.
-        if _has_fact(section) and not _has_evidence(section) and not source_ids:
+        # Every populated factual section must carry an explicit evidence locator.
+        if _has_fact(section) and not _has_evidence(section):
             errors.append(f"{section_name} contains facts without source evidence")
 
     chemical = card.get("chemical_safety", {})
