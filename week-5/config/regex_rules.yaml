@@ -1,0 +1,45 @@
+version: 1
+language_support: [en, ur, roman_ur]
+crops:
+  rice:
+    canonical: rice
+    aliases: [rice, paddy, dhaan, dhan, چاول]
+  wheat:
+    canonical: wheat
+    aliases: [wheat, gandum, گندم]
+  cotton:
+    canonical: cotton
+    aliases: [cotton, kapas, phutti, کپاس]
+diseases:
+  R1: {crop: rice, canonical: Rice Blast, aliases: [rice blast, blast of rice, blast disease]}
+  R2: {crop: rice, canonical: Bacterial Leaf Blight, aliases: [bacterial leaf blight, rice bacterial blight, blb]}
+  R3: {crop: rice, canonical: Sheath Blight, aliases: [sheath blight, rice sheath blight]}
+  R4: {crop: rice, canonical: Brown Spot, aliases: [brown spot, rice brown spot]}
+  R5: {crop: rice, canonical: False Smut, aliases: [false smut, rice false smut]}
+  R6: {crop: rice, canonical: Rice Tungro, aliases: [rice tungro, tungro]}
+  W1: {crop: wheat, canonical: Leaf Rust, aliases: [leaf rust, brown rust, wheat leaf rust]}
+  W2: {crop: wheat, canonical: Stripe Rust, aliases: [stripe rust, yellow rust, wheat stripe rust, peeli kungi]}
+  W3: {crop: wheat, canonical: Stem Rust, aliases: [stem rust, black rust, wheat stem rust]}
+  W4: {crop: wheat, canonical: Powdery Mildew, aliases: [powdery mildew, wheat powdery mildew]}
+  W5: {crop: wheat, canonical: Spot Blotch, aliases: [spot blotch, wheat spot blotch]}
+  W6: {crop: wheat, canonical: Loose Smut, aliases: [loose smut, wheat loose smut]}
+  C1: {crop: cotton, canonical: Cotton Leaf Curl Disease, aliases: [cotton leaf curl disease, cotton leaf curl, clcud]}
+  C2: {crop: cotton, canonical: Bacterial Blight, aliases: [cotton bacterial blight, bacterial blight of cotton, angular leaf spot]}
+  C3: {crop: cotton, canonical: Root Rot, aliases: [cotton root rot, root rot]}
+  C4: {crop: cotton, canonical: Boll Rot, aliases: [boll rot, cotton boll rot]}
+  C5: {crop: cotton, canonical: Anthracnose, aliases: [cotton anthracnose, anthracnose]}
+  C6: {crop: cotton, canonical: Myrothecium Leaf Spot, aliases: [myrothecium leaf spot, myrothecium spot]}
+patterns:
+  symptoms:
+    - '\b(yellowing|wilting|lesions?|pustules?|mosaic|curling|necrosis|water[- ]soaked)\b'
+  plant_parts:
+    - '\b(leaf|leaves|sheath|stem|root|node|neck|panicle|boll|seedling|spike|ear)\b'
+  growth_stages:
+    - '\b(tillering|booting|heading|flowering|squaring|boll formation)\b'
+  weather:
+    - '\b(\d+(?:\.\d+)?\s*°?\s*c|\d+(?:\.\d+)?\s*%\s*(?:rh|humidity)|high humidity)\b'
+safety:
+  virus_disease_ids: [R6, C1]
+  chemical_parser_mode: extract_only
+  never_infer_dose: true
+  require_current_official_label_for_chemical_claim: true

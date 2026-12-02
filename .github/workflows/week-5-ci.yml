@@ -1,0 +1,33 @@
+name: Week 5 Regex and indexing checks
+
+on:
+  push:
+    paths:
+      - "week-4/**"
+      - "week-5/**"
+      - ".github/workflows/week-5-ci.yml"
+  pull_request:
+    paths:
+      - "week-4/**"
+      - "week-5/**"
+      - ".github/workflows/week-5-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: week-5/requirements.txt
+      - name: Install Week 5 tools
+        run: python -m pip install -r week-5/requirements.txt
+      - name: Validate Week 4 draft cards
+        run: python week-4/scripts/validate_cards.py
+      - name: Run Week 4 and Week 5 tests
+        run: python -m pytest week-4/tests week-5/tests -q
+      - name: Lint Week 4 and Week 5
+        run: python -m ruff check week-4/scripts week-4/tests week-5/scripts week-5/tests
