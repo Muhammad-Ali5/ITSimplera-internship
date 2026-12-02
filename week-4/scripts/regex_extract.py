@@ -113,7 +113,7 @@ def main(argv: list[str] | None = None) -> int:
         parser.error(f"Input file not found: {args.input}")
     try:
         pages, facts = extract_jsonl(args.input, args.output)
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, TypeError) as exc:
         parser.error(str(exc))
     print(f"Pages checked: {pages}")
     print(f"Candidate records extracted: {facts}")
