@@ -1,9 +1,13 @@
-from pathlib import Path
 import json
+import sys
+from pathlib import Path
 
 import pytest
 
-from scripts.regex_extract import extract_from_record, extract_jsonl
+SCRIPTS_DIR = Path(__file__).resolve().parents[1] / "scripts"
+sys.path.insert(0, str(SCRIPTS_DIR))
+
+from regex_extract import extract_from_record, extract_jsonl  # noqa: E402
 
 
 def sample_record():
