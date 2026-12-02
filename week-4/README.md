@@ -1,61 +1,81 @@
 # Week 4: Regex-Based Information Extraction
 
 **Project:** IT Simplera Crop Disease Assistant  
-**Time-box:** 60 minutes  
 **Input:** Week 3 cleaned page JSONL  
-**Output:** `data/extracted/disease_facts.jsonl`
+**Output:** `week-4/data/extracted/disease_facts.jsonl`
 
-## Goal
+## Objective
 
-Use small, readable Python regex rules to find mentions of the project's 18 target diseases and collect nearby sentences as evidence candidates. The script tags possible symptom, cause, and management words. Every record keeps its source ID, filename, and page number.
+Extract candidate disease-related evidence from the 18 diseases already selected for this project: six rice, six wheat, and six cotton diseases. This stage uses transparent Python regular expressions. It does not use an LLM, train a model, diagnose a crop, or generate treatment advice.
 
-This is a simple extraction aid, not an expert diagnosis system. It does not invent missing facts, confirm a disease, approve pesticide advice, or replace human review. A keyword match is only a candidate.
+## What the script does
 
-## Run it
+1. Reads cleaned page records from Week 3 JSONL.
+2. Searches only the fixed list of 18 project diseases.
+3. Collects the matching sentence and one sentence before and after it.
+4. Tags possible symptom, cause, and management terms using small regex lists.
+5. Keeps source ID, source filename, and page number for traceability.
+6. Marks every result as `needs_human_review`.
 
-From the repository root in PowerShell:
+The extracted terms are candidates only. A human must compare the evidence with the original source before using it as factual guidance.
+
+## Run from the repository root
+
+Install the Week 4 development tools:
 
 ```powershell
 python -m pip install -r week-4/requirements.txt
+```
+
+Run the extractor on the cleaned Week 3 file:
+
+```powershell
 python week-4/scripts/regex_extract.py week-3/data/extracted/ordinance_cleaned.jsonl --output week-4/data/extracted/disease_facts.jsonl
 ```
 
-If the cleaned file is stored elsewhere, replace only the input path with its actual location. Run against the cleaned JSONL produced in Week 3, not the raw PDF.
+Use a disease-information PDF's cleaned JSONL output when available. The pesticide ordinance may correctly produce zero records because it may not mention any of the 18 target diseases.
 
-## Test and lint
+## Tests and lint
+
+Run tests from the repository root:
 
 ```powershell
 python -m pytest week-4/tests -q
 python -m ruff check week-4/scripts week-4/tests
 ```
 
-## What is extracted
+## Output record fields
 
-- Crop and disease labels from the fixed project list: 6 rice, 6 wheat, and 6 cotton diseases.
-- The matching disease sentence plus one sentence before and after it as evidence context.
-- Candidate symptom, cause, and management terms from small transparent regex lists.
-- Source ID, source filename, and page number for traceability.
-- `needs_human_review` status on every extracted record.
-
-## 60-minute work plan
-
-| Time | Task |
+| Field | Meaning |
 |---|---|
-| 0–10 min | Confirm cleaned Week 3 JSONL input exists |
-| 10–25 min | Run extraction script |
-| 25–40 min | Run tests and Ruff |
-| 40–50 min | Open output and inspect a few records against the source PDF |
-| 50–60 min | Record actual counts and commit the results |
+| source_id | Source register identifier |
+| source_file | Original PDF filename |
+| page_number | Original PDF page number |
+| crop | rice, wheat, or cotton |
+| disease | One of the 18 target diseases |
+| evidence_text | Matching sentence with nearby context |
+| candidate_symptom_terms | Possible symptom keywords |
+| candidate_cause_terms | Possible cause/pathogen keywords |
+| candidate_management_terms | Possible management keywords |
+| review_status | Always needs_human_review |
 
-## Acceptance checklist
+## Scope and limitations
 
-- [x] Regex extraction script created for all 18 project diseases.
-- [x] Source/page provenance retained.
+- Uses regex rules only. No AI/LLM, model training, database, or new document collection.
+- It can miss wording that is not in its small keyword lists.
+- A keyword match does not prove that a statement is scientifically correct.
+- It does not extract or recommend pesticide doses or chemical treatments.
+- Empty output is valid when the input pages contain none of the 18 target disease names.
+- OCR errors and PDF layout can affect matching; review evidence against the original PDF.
+
+## Completion checklist
+
+- [x] Rule-based extraction implemented for the 18 project diseases.
 - [x] Candidate symptom, cause, and management terms tagged.
-- [x] Human-review flag included; no unverified treatment recommendations.
-- [x] Basic unit tests created.
-- [ ] Run on the local cleaned Week 3 JSONL file.
-- [ ] Confirm tests and lint pass locally.
-- [ ] Inspect output against source pages and record the actual extracted count.
-
-**Important:** A page containing only the pesticide ordinance may produce zero disease records. That is a valid result. Use the already collected disease-information PDFs for rice, wheat, and cotton as input. Do not add a large new dataset just to make the count look bigger.
+- [x] Source and page provenance retained.
+- [x] Human-review status included.
+- [x] Unit tests cover extraction, no-match pages, provenance, JSONL I/O, and invalid JSON.
+- [ ] Run tests and lint locally.
+- [ ] Run on relevant cleaned disease-information pages.
+- [ ] Manually inspect sample output against original source pages.
+- [ ] Record actual page and candidate counts after local execution.
