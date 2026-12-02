@@ -1,10 +1,14 @@
 """Parameterized regression tests for configured crop/disease aliases and patterns."""
 from pathlib import Path
+import sys
 
 import pytest
 import yaml
 
 from regex_engine import RegexEngine
+
+SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
+sys.path.insert(0, str(SCRIPTS))
 
 ROOT = Path(__file__).resolve().parents[1]
 RULES = ROOT / "config" / "regex_rules.yaml"
@@ -70,3 +74,29 @@ def test_virus_safety_ids_are_loaded_from_configuration():
 def test_alias_matching_does_not_match_inside_a_larger_word():
     result = ENGINE.extract("thericeblastword")
     assert not [item for item in result["entities"] if item["entity_type"] == "disease"]
+
+
+def _expanded_alias_cases():
+    """Create repeatable casing/context variants for every configured alias."""
+    config = yaml.safe_load(RULES.read_text(encoding="utf-8"))
+    aliases = []
+    for section in ("crops", "diseases"):
+        for item in config[section].values():
+            aliases.extend([item["canonical"], *item.get("aliases", [])])
+    cases = []
+    for alias in aliases:
+        cases.extend([
+            alias,
+            alias.upper(),
+            alias.title(),
+            f"Farmer observed {alias} in the field.",
+            f"Report: ({alias}) was mentioned.",
+            f"Possible issue: {alias}; needs inspection.",
+        ])
+    return sorted(set(cases))
+
+
+@pytest.mark.parametrize("text", _expanded_alias_cases())
+def test_generated_alias_regression_cases(text):
+    """Exercise every configured alias across case and sentence variations."""
+    assert RegexEngine(RULES).extract(text)["entities"]
