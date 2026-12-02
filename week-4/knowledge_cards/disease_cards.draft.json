@@ -1,0 +1,974 @@
+[
+  {
+    "disease_id": "R1",
+    "crop": "rice",
+    "common_name": "Rice Blast",
+    "aliases": {
+      "english": [],
+      "urdu": [],
+      "roman_urdu": []
+    },
+    "scientific_name": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "pathogen_type": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "diagnosis": {
+      "symptoms_by_plant_part": [],
+      "growth_stages": [],
+      "differentials": [],
+      "distinguishing_signs": []
+    },
+    "epidemiology": {
+      "infection_source": [],
+      "spread_routes": [],
+      "favourable_conditions": [],
+      "regional_context": []
+    },
+    "management": {
+      "cultural": [],
+      "biological": [],
+      "varietal": [],
+      "chemical": [],
+      "prevention": [],
+      "sanitation": []
+    },
+    "chemical_safety": {
+      "active_ingredients": [],
+      "registration_status": "not_checked",
+      "verified_on": null,
+      "official_label_source": null
+    },
+    "provenance": {
+      "source_ids": [],
+      "field_evidence": [],
+      "reviewer": null,
+      "review_date": null,
+      "unresolved_questions": []
+    },
+    "review_status": "draft_unreviewed"
+  },
+  {
+    "disease_id": "R2",
+    "crop": "rice",
+    "common_name": "Bacterial Leaf Blight",
+    "aliases": {
+      "english": [],
+      "urdu": [],
+      "roman_urdu": []
+    },
+    "scientific_name": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "pathogen_type": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "diagnosis": {
+      "symptoms_by_plant_part": [],
+      "growth_stages": [],
+      "differentials": [],
+      "distinguishing_signs": []
+    },
+    "epidemiology": {
+      "infection_source": [],
+      "spread_routes": [],
+      "favourable_conditions": [],
+      "regional_context": []
+    },
+    "management": {
+      "cultural": [],
+      "biological": [],
+      "varietal": [],
+      "chemical": [],
+      "prevention": [],
+      "sanitation": []
+    },
+    "chemical_safety": {
+      "active_ingredients": [],
+      "registration_status": "not_checked",
+      "verified_on": null,
+      "official_label_source": null
+    },
+    "provenance": {
+      "source_ids": [],
+      "field_evidence": [],
+      "reviewer": null,
+      "review_date": null,
+      "unresolved_questions": []
+    },
+    "review_status": "draft_unreviewed"
+  },
+  {
+    "disease_id": "R3",
+    "crop": "rice",
+    "common_name": "Sheath Blight",
+    "aliases": {
+      "english": [],
+      "urdu": [],
+      "roman_urdu": []
+    },
+    "scientific_name": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "pathogen_type": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "diagnosis": {
+      "symptoms_by_plant_part": [],
+      "growth_stages": [],
+      "differentials": [],
+      "distinguishing_signs": []
+    },
+    "epidemiology": {
+      "infection_source": [],
+      "spread_routes": [],
+      "favourable_conditions": [],
+      "regional_context": []
+    },
+    "management": {
+      "cultural": [],
+      "biological": [],
+      "varietal": [],
+      "chemical": [],
+      "prevention": [],
+      "sanitation": []
+    },
+    "chemical_safety": {
+      "active_ingredients": [],
+      "registration_status": "not_checked",
+      "verified_on": null,
+      "official_label_source": null
+    },
+    "provenance": {
+      "source_ids": [],
+      "field_evidence": [],
+      "reviewer": null,
+      "review_date": null,
+      "unresolved_questions": []
+    },
+    "review_status": "draft_unreviewed"
+  },
+  {
+    "disease_id": "R4",
+    "crop": "rice",
+    "common_name": "Brown Spot",
+    "aliases": {
+      "english": [],
+      "urdu": [],
+      "roman_urdu": []
+    },
+    "scientific_name": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "pathogen_type": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "diagnosis": {
+      "symptoms_by_plant_part": [],
+      "growth_stages": [],
+      "differentials": [],
+      "distinguishing_signs": []
+    },
+    "epidemiology": {
+      "infection_source": [],
+      "spread_routes": [],
+      "favourable_conditions": [],
+      "regional_context": []
+    },
+    "management": {
+      "cultural": [],
+      "biological": [],
+      "varietal": [],
+      "chemical": [],
+      "prevention": [],
+      "sanitation": []
+    },
+    "chemical_safety": {
+      "active_ingredients": [],
+      "registration_status": "not_checked",
+      "verified_on": null,
+      "official_label_source": null
+    },
+    "provenance": {
+      "source_ids": [],
+      "field_evidence": [],
+      "reviewer": null,
+      "review_date": null,
+      "unresolved_questions": []
+    },
+    "review_status": "draft_unreviewed"
+  },
+  {
+    "disease_id": "R5",
+    "crop": "rice",
+    "common_name": "False Smut",
+    "aliases": {
+      "english": [],
+      "urdu": [],
+      "roman_urdu": []
+    },
+    "scientific_name": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "pathogen_type": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "diagnosis": {
+      "symptoms_by_plant_part": [],
+      "growth_stages": [],
+      "differentials": [],
+      "distinguishing_signs": []
+    },
+    "epidemiology": {
+      "infection_source": [],
+      "spread_routes": [],
+      "favourable_conditions": [],
+      "regional_context": []
+    },
+    "management": {
+      "cultural": [],
+      "biological": [],
+      "varietal": [],
+      "chemical": [],
+      "prevention": [],
+      "sanitation": []
+    },
+    "chemical_safety": {
+      "active_ingredients": [],
+      "registration_status": "not_checked",
+      "verified_on": null,
+      "official_label_source": null
+    },
+    "provenance": {
+      "source_ids": [],
+      "field_evidence": [],
+      "reviewer": null,
+      "review_date": null,
+      "unresolved_questions": []
+    },
+    "review_status": "draft_unreviewed"
+  },
+  {
+    "disease_id": "R6",
+    "crop": "rice",
+    "common_name": "Rice Tungro",
+    "aliases": {
+      "english": [],
+      "urdu": [],
+      "roman_urdu": []
+    },
+    "scientific_name": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "pathogen_type": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "diagnosis": {
+      "symptoms_by_plant_part": [],
+      "growth_stages": [],
+      "differentials": [],
+      "distinguishing_signs": []
+    },
+    "epidemiology": {
+      "infection_source": [],
+      "spread_routes": [],
+      "favourable_conditions": [],
+      "regional_context": []
+    },
+    "management": {
+      "cultural": [],
+      "biological": [],
+      "varietal": [],
+      "chemical": [],
+      "prevention": [],
+      "sanitation": []
+    },
+    "chemical_safety": {
+      "active_ingredients": [],
+      "registration_status": "not_checked",
+      "verified_on": null,
+      "official_label_source": null
+    },
+    "provenance": {
+      "source_ids": [],
+      "field_evidence": [],
+      "reviewer": null,
+      "review_date": null,
+      "unresolved_questions": []
+    },
+    "review_status": "draft_unreviewed"
+  },
+  {
+    "disease_id": "W1",
+    "crop": "wheat",
+    "common_name": "Leaf Rust",
+    "aliases": {
+      "english": [],
+      "urdu": [],
+      "roman_urdu": []
+    },
+    "scientific_name": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "pathogen_type": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "diagnosis": {
+      "symptoms_by_plant_part": [],
+      "growth_stages": [],
+      "differentials": [],
+      "distinguishing_signs": []
+    },
+    "epidemiology": {
+      "infection_source": [],
+      "spread_routes": [],
+      "favourable_conditions": [],
+      "regional_context": []
+    },
+    "management": {
+      "cultural": [],
+      "biological": [],
+      "varietal": [],
+      "chemical": [],
+      "prevention": [],
+      "sanitation": []
+    },
+    "chemical_safety": {
+      "active_ingredients": [],
+      "registration_status": "not_checked",
+      "verified_on": null,
+      "official_label_source": null
+    },
+    "provenance": {
+      "source_ids": [],
+      "field_evidence": [],
+      "reviewer": null,
+      "review_date": null,
+      "unresolved_questions": []
+    },
+    "review_status": "draft_unreviewed"
+  },
+  {
+    "disease_id": "W2",
+    "crop": "wheat",
+    "common_name": "Stripe Rust",
+    "aliases": {
+      "english": [],
+      "urdu": [],
+      "roman_urdu": []
+    },
+    "scientific_name": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "pathogen_type": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "diagnosis": {
+      "symptoms_by_plant_part": [],
+      "growth_stages": [],
+      "differentials": [],
+      "distinguishing_signs": []
+    },
+    "epidemiology": {
+      "infection_source": [],
+      "spread_routes": [],
+      "favourable_conditions": [],
+      "regional_context": []
+    },
+    "management": {
+      "cultural": [],
+      "biological": [],
+      "varietal": [],
+      "chemical": [],
+      "prevention": [],
+      "sanitation": []
+    },
+    "chemical_safety": {
+      "active_ingredients": [],
+      "registration_status": "not_checked",
+      "verified_on": null,
+      "official_label_source": null
+    },
+    "provenance": {
+      "source_ids": [],
+      "field_evidence": [],
+      "reviewer": null,
+      "review_date": null,
+      "unresolved_questions": []
+    },
+    "review_status": "draft_unreviewed"
+  },
+  {
+    "disease_id": "W3",
+    "crop": "wheat",
+    "common_name": "Stem Rust",
+    "aliases": {
+      "english": [],
+      "urdu": [],
+      "roman_urdu": []
+    },
+    "scientific_name": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "pathogen_type": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "diagnosis": {
+      "symptoms_by_plant_part": [],
+      "growth_stages": [],
+      "differentials": [],
+      "distinguishing_signs": []
+    },
+    "epidemiology": {
+      "infection_source": [],
+      "spread_routes": [],
+      "favourable_conditions": [],
+      "regional_context": []
+    },
+    "management": {
+      "cultural": [],
+      "biological": [],
+      "varietal": [],
+      "chemical": [],
+      "prevention": [],
+      "sanitation": []
+    },
+    "chemical_safety": {
+      "active_ingredients": [],
+      "registration_status": "not_checked",
+      "verified_on": null,
+      "official_label_source": null
+    },
+    "provenance": {
+      "source_ids": [],
+      "field_evidence": [],
+      "reviewer": null,
+      "review_date": null,
+      "unresolved_questions": []
+    },
+    "review_status": "draft_unreviewed"
+  },
+  {
+    "disease_id": "W4",
+    "crop": "wheat",
+    "common_name": "Powdery Mildew",
+    "aliases": {
+      "english": [],
+      "urdu": [],
+      "roman_urdu": []
+    },
+    "scientific_name": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "pathogen_type": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "diagnosis": {
+      "symptoms_by_plant_part": [],
+      "growth_stages": [],
+      "differentials": [],
+      "distinguishing_signs": []
+    },
+    "epidemiology": {
+      "infection_source": [],
+      "spread_routes": [],
+      "favourable_conditions": [],
+      "regional_context": []
+    },
+    "management": {
+      "cultural": [],
+      "biological": [],
+      "varietal": [],
+      "chemical": [],
+      "prevention": [],
+      "sanitation": []
+    },
+    "chemical_safety": {
+      "active_ingredients": [],
+      "registration_status": "not_checked",
+      "verified_on": null,
+      "official_label_source": null
+    },
+    "provenance": {
+      "source_ids": [],
+      "field_evidence": [],
+      "reviewer": null,
+      "review_date": null,
+      "unresolved_questions": []
+    },
+    "review_status": "draft_unreviewed"
+  },
+  {
+    "disease_id": "W5",
+    "crop": "wheat",
+    "common_name": "Spot Blotch",
+    "aliases": {
+      "english": [],
+      "urdu": [],
+      "roman_urdu": []
+    },
+    "scientific_name": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "pathogen_type": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "diagnosis": {
+      "symptoms_by_plant_part": [],
+      "growth_stages": [],
+      "differentials": [],
+      "distinguishing_signs": []
+    },
+    "epidemiology": {
+      "infection_source": [],
+      "spread_routes": [],
+      "favourable_conditions": [],
+      "regional_context": []
+    },
+    "management": {
+      "cultural": [],
+      "biological": [],
+      "varietal": [],
+      "chemical": [],
+      "prevention": [],
+      "sanitation": []
+    },
+    "chemical_safety": {
+      "active_ingredients": [],
+      "registration_status": "not_checked",
+      "verified_on": null,
+      "official_label_source": null
+    },
+    "provenance": {
+      "source_ids": [],
+      "field_evidence": [],
+      "reviewer": null,
+      "review_date": null,
+      "unresolved_questions": []
+    },
+    "review_status": "draft_unreviewed"
+  },
+  {
+    "disease_id": "W6",
+    "crop": "wheat",
+    "common_name": "Loose Smut",
+    "aliases": {
+      "english": [],
+      "urdu": [],
+      "roman_urdu": []
+    },
+    "scientific_name": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "pathogen_type": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "diagnosis": {
+      "symptoms_by_plant_part": [],
+      "growth_stages": [],
+      "differentials": [],
+      "distinguishing_signs": []
+    },
+    "epidemiology": {
+      "infection_source": [],
+      "spread_routes": [],
+      "favourable_conditions": [],
+      "regional_context": []
+    },
+    "management": {
+      "cultural": [],
+      "biological": [],
+      "varietal": [],
+      "chemical": [],
+      "prevention": [],
+      "sanitation": []
+    },
+    "chemical_safety": {
+      "active_ingredients": [],
+      "registration_status": "not_checked",
+      "verified_on": null,
+      "official_label_source": null
+    },
+    "provenance": {
+      "source_ids": [],
+      "field_evidence": [],
+      "reviewer": null,
+      "review_date": null,
+      "unresolved_questions": []
+    },
+    "review_status": "draft_unreviewed"
+  },
+  {
+    "disease_id": "C1",
+    "crop": "cotton",
+    "common_name": "Cotton Leaf Curl Disease",
+    "aliases": {
+      "english": [],
+      "urdu": [],
+      "roman_urdu": []
+    },
+    "scientific_name": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "pathogen_type": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "diagnosis": {
+      "symptoms_by_plant_part": [],
+      "growth_stages": [],
+      "differentials": [],
+      "distinguishing_signs": []
+    },
+    "epidemiology": {
+      "infection_source": [],
+      "spread_routes": [],
+      "favourable_conditions": [],
+      "regional_context": []
+    },
+    "management": {
+      "cultural": [],
+      "biological": [],
+      "varietal": [],
+      "chemical": [],
+      "prevention": [],
+      "sanitation": []
+    },
+    "chemical_safety": {
+      "active_ingredients": [],
+      "registration_status": "not_checked",
+      "verified_on": null,
+      "official_label_source": null
+    },
+    "provenance": {
+      "source_ids": [],
+      "field_evidence": [],
+      "reviewer": null,
+      "review_date": null,
+      "unresolved_questions": []
+    },
+    "review_status": "draft_unreviewed"
+  },
+  {
+    "disease_id": "C2",
+    "crop": "cotton",
+    "common_name": "Bacterial Blight",
+    "aliases": {
+      "english": [],
+      "urdu": [],
+      "roman_urdu": []
+    },
+    "scientific_name": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "pathogen_type": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "diagnosis": {
+      "symptoms_by_plant_part": [],
+      "growth_stages": [],
+      "differentials": [],
+      "distinguishing_signs": []
+    },
+    "epidemiology": {
+      "infection_source": [],
+      "spread_routes": [],
+      "favourable_conditions": [],
+      "regional_context": []
+    },
+    "management": {
+      "cultural": [],
+      "biological": [],
+      "varietal": [],
+      "chemical": [],
+      "prevention": [],
+      "sanitation": []
+    },
+    "chemical_safety": {
+      "active_ingredients": [],
+      "registration_status": "not_checked",
+      "verified_on": null,
+      "official_label_source": null
+    },
+    "provenance": {
+      "source_ids": [],
+      "field_evidence": [],
+      "reviewer": null,
+      "review_date": null,
+      "unresolved_questions": []
+    },
+    "review_status": "draft_unreviewed"
+  },
+  {
+    "disease_id": "C3",
+    "crop": "cotton",
+    "common_name": "Root Rot",
+    "aliases": {
+      "english": [],
+      "urdu": [],
+      "roman_urdu": []
+    },
+    "scientific_name": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "pathogen_type": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "diagnosis": {
+      "symptoms_by_plant_part": [],
+      "growth_stages": [],
+      "differentials": [],
+      "distinguishing_signs": []
+    },
+    "epidemiology": {
+      "infection_source": [],
+      "spread_routes": [],
+      "favourable_conditions": [],
+      "regional_context": []
+    },
+    "management": {
+      "cultural": [],
+      "biological": [],
+      "varietal": [],
+      "chemical": [],
+      "prevention": [],
+      "sanitation": []
+    },
+    "chemical_safety": {
+      "active_ingredients": [],
+      "registration_status": "not_checked",
+      "verified_on": null,
+      "official_label_source": null
+    },
+    "provenance": {
+      "source_ids": [],
+      "field_evidence": [],
+      "reviewer": null,
+      "review_date": null,
+      "unresolved_questions": []
+    },
+    "review_status": "draft_unreviewed"
+  },
+  {
+    "disease_id": "C4",
+    "crop": "cotton",
+    "common_name": "Boll Rot",
+    "aliases": {
+      "english": [],
+      "urdu": [],
+      "roman_urdu": []
+    },
+    "scientific_name": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "pathogen_type": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "diagnosis": {
+      "symptoms_by_plant_part": [],
+      "growth_stages": [],
+      "differentials": [],
+      "distinguishing_signs": []
+    },
+    "epidemiology": {
+      "infection_source": [],
+      "spread_routes": [],
+      "favourable_conditions": [],
+      "regional_context": []
+    },
+    "management": {
+      "cultural": [],
+      "biological": [],
+      "varietal": [],
+      "chemical": [],
+      "prevention": [],
+      "sanitation": []
+    },
+    "chemical_safety": {
+      "active_ingredients": [],
+      "registration_status": "not_checked",
+      "verified_on": null,
+      "official_label_source": null
+    },
+    "provenance": {
+      "source_ids": [],
+      "field_evidence": [],
+      "reviewer": null,
+      "review_date": null,
+      "unresolved_questions": []
+    },
+    "review_status": "draft_unreviewed"
+  },
+  {
+    "disease_id": "C5",
+    "crop": "cotton",
+    "common_name": "Anthracnose",
+    "aliases": {
+      "english": [],
+      "urdu": [],
+      "roman_urdu": []
+    },
+    "scientific_name": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "pathogen_type": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "diagnosis": {
+      "symptoms_by_plant_part": [],
+      "growth_stages": [],
+      "differentials": [],
+      "distinguishing_signs": []
+    },
+    "epidemiology": {
+      "infection_source": [],
+      "spread_routes": [],
+      "favourable_conditions": [],
+      "regional_context": []
+    },
+    "management": {
+      "cultural": [],
+      "biological": [],
+      "varietal": [],
+      "chemical": [],
+      "prevention": [],
+      "sanitation": []
+    },
+    "chemical_safety": {
+      "active_ingredients": [],
+      "registration_status": "not_checked",
+      "verified_on": null,
+      "official_label_source": null
+    },
+    "provenance": {
+      "source_ids": [],
+      "field_evidence": [],
+      "reviewer": null,
+      "review_date": null,
+      "unresolved_questions": []
+    },
+    "review_status": "draft_unreviewed"
+  },
+  {
+    "disease_id": "C6",
+    "crop": "cotton",
+    "common_name": "Myrothecium Leaf Spot",
+    "aliases": {
+      "english": [],
+      "urdu": [],
+      "roman_urdu": []
+    },
+    "scientific_name": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "pathogen_type": {
+      "value": null,
+      "status": "unverified",
+      "evidence": []
+    },
+    "diagnosis": {
+      "symptoms_by_plant_part": [],
+      "growth_stages": [],
+      "differentials": [],
+      "distinguishing_signs": []
+    },
+    "epidemiology": {
+      "infection_source": [],
+      "spread_routes": [],
+      "favourable_conditions": [],
+      "regional_context": []
+    },
+    "management": {
+      "cultural": [],
+      "biological": [],
+      "varietal": [],
+      "chemical": [],
+      "prevention": [],
+      "sanitation": []
+    },
+    "chemical_safety": {
+      "active_ingredients": [],
+      "registration_status": "not_checked",
+      "verified_on": null,
+      "official_label_source": null
+    },
+    "provenance": {
+      "source_ids": [],
+      "field_evidence": [],
+      "reviewer": null,
+      "review_date": null,
+      "unresolved_questions": []
+    },
+    "review_status": "draft_unreviewed"
+  }
+]
