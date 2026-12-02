@@ -75,7 +75,8 @@ python -m ruff check week-4/scripts week-4/tests
 - [x] Source and page provenance retained.
 - [x] Human-review status included.
 - [x] Unit tests cover extraction, no-match pages, provenance, JSONL I/O, and invalid JSON.
-- [ ] Run tests and lint locally.
-- [ ] Run on relevant cleaned disease-information pages.
-- [ ] Manually inspect sample output against original source pages.
-- [ ] Record actual page and candidate counts after local execution.
+- [x] Run tests locally: 9 Week 4 tests passed; 33 combined Week 3 and Week 4 tests passed.
+- [x] Run Ruff locally: all Week 4 script and test checks passed.
+- [x] Run the extractor on the available cleaned ordinance JSONL: 15 pages checked, 0 candidate records (valid because this ordinance does not contain the target disease names).
+- [ ] Run on cleaned rice, wheat, and cotton disease-information pages when those Week 3 outputs are available.
+- [ ] Manually inspect disease evidence against the original source pages; this requires relevant disease-page outputs.
