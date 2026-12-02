@@ -7,7 +7,7 @@ import pytest
 SCRIPTS_DIR = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS_DIR))
 
-from regex_extract import extract_from_record, extract_jsonl  # noqa: E402
+from regex_extract import extract_from_record, extract_jsonl
 
 
 def sample_record():
@@ -16,8 +16,8 @@ def sample_record():
         "source_file": "rice-guide.pdf",
         "page_number": 2,
         "extracted_text": (
-            "Rice Blast is caused by Magnaporthe oryzae. "
             "Symptoms include lesions and yellowing. "
+            "Rice Blast is caused by Magnaporthe oryzae. "
             "Use resistant varieties for management."
         ),
     }
