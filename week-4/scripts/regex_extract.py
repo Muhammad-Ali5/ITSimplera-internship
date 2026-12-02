@@ -18,19 +18,19 @@ PATTERNS = {
     "symptoms": re.compile(
         r"\b(symptom\w*|lesion\w*|yellow\w*|wilting|wilt\w*|blight|"
         r"rust pustule\w*|spot\w*|rot\w*|smut|mosaic|curl\w*|necrosis|"
-        r"streak\w*|water-soaked|chlorosis|dieback)\b", re.I
+        r"streak\w*|water-soaked|chlorosis|dieback)\b", re.IGNORECASE
     ),
     "causes": re.compile(
         r"\b(caus\w* by|pathogen\w*|fung\w*|bacter\w*|virus\w*|viral|"
         r"vector\w*|Rhizoctonia solani|Magnaporthe oryzae|Pyricularia oryzae|"
         r"Xanthomonas\w*|Puccinia\w*|Bipolaris\w*|Fusarium\w*|"
-        r"Colletotrichum\w*|begomovirus)\b", re.I
+        r"Colletotrichum\w*|begomovirus)\b", re.IGNORECASE
     ),
     "management": re.compile(
         r"\b(manag\w*|control\w*|prevent\w*|resistant variet\w*|"
         r"crop rotation|seed treatment|sanitation|remove infected|"
         r"field hygiene|integrated disease management|rogue\w*|"
-        r"balanced fertil\w*|certified seed)\b", re.I
+        r"balanced fertil\w*|certified seed)\b", re.IGNORECASE
     ),
 }
 SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+|\n+")
@@ -48,7 +48,7 @@ def extract_from_record(record: dict[str, Any], context_window: int = 1) -> list
 
     for crop, diseases in DISEASES.items():
         for disease in diseases:
-            disease_re = re.compile(r"(?<!\w)" + re.escape(disease) + r"(?!\w)", re.I)
+            disease_re = re.compile(r"(?<!\w)" + re.escape(disease) + r"(?!\w)", re.IGNORECASE)
             for index, sentence in enumerate(sentences):
                 if not disease_re.search(sentence) or (disease, index) in seen:
                     continue
@@ -87,7 +87,7 @@ def extract_jsonl(input_path: Path, output_path: Path) -> tuple[int, int]:
             except json.JSONDecodeError as exc:
                 raise ValueError(f"Invalid JSON on line {line_number}: {exc}") from exc
             if not isinstance(item, dict):
-                raise ValueError(f"Expected a JSON object on line {line_number}")
+                raise TypeError(f"Expected a JSON object on line {line_number}")
             records.append(item)
 
     extracted = [fact for record in records for fact in extract_from_record(record)]
