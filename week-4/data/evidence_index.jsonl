@@ -1,0 +1,1 @@
+# JSONL: one object per evidence item. Required keys: evidence_id, disease_id, source_id, locator, claim, extraction_status.
