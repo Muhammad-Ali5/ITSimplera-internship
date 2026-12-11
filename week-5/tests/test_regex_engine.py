@@ -5,10 +5,9 @@ import sys
 import pytest
 import yaml
 
-from regex_engine import RegexEngine
-
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
+from regex_engine import RegexEngine
 
 ROOT = Path(__file__).resolve().parents[1]
 RULES = ROOT / "config" / "regex_rules.yaml"
@@ -18,19 +17,16 @@ ENGINE = RegexEngine(RULES)
 def _alias_cases():
     config = yaml.safe_load(RULES.read_text(encoding="utf-8"))
     cases = []
-    for crop_id, item in config["crops"].items():
-        for alias in [item["canonical"], *item["aliases"]]:
-            cases.extend((alias, f"Farmer reports {alias}.", f"({alias.upper()})"))
-    for disease_id, item in config["diseases"].items():
-        for alias in [item["canonical"], *item["aliases"]]:
-            cases.extend((alias, f"Possible {alias} was reported.", f"({alias.upper()})"))
+    for section in ("crops", "diseases"):
+        for item in config[section].values():
+            for alias in [item["canonical"], *item.get("aliases", [])]:
+                cases.extend((alias, f"Farmer reports {alias}.", f"({alias.upper()})"))
     return cases
 
 
 @pytest.mark.parametrize("text", _alias_cases())
 def test_configured_aliases_are_recognized(text):
-    result = ENGINE.extract(text)
-    assert result["entities"]
+    assert ENGINE.extract(text)["entities"]
 
 
 @pytest.mark.parametrize(
@@ -86,9 +82,7 @@ def _expanded_alias_cases():
     cases = []
     for alias in aliases:
         cases.extend([
-            alias,
-            alias.upper(),
-            alias.title(),
+            alias, alias.upper(), alias.title(),
             f"Farmer observed {alias} in the field.",
             f"Report: ({alias}) was mentioned.",
             f"Possible issue: {alias}; needs inspection.",
@@ -98,5 +92,4 @@ def _expanded_alias_cases():
 
 @pytest.mark.parametrize("text", _expanded_alias_cases())
 def test_generated_alias_regression_cases(text):
-    """Exercise every configured alias across case and sentence variations."""
     assert RegexEngine(RULES).extract(text)["entities"]
