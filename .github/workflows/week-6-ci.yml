@@ -1,0 +1,37 @@
+name: Week 6 RAG and LangGraph checks
+
+on:
+  push:
+    paths:
+      - "week-4/**"
+      - "week-5/**"
+      - "week-6/**"
+      - ".github/workflows/week-6-ci.yml"
+  pull_request:
+    paths:
+      - "week-4/**"
+      - "week-5/**"
+      - "week-6/**"
+      - ".github/workflows/week-6-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Week 5 and Week 6 dependencies
+        run: |
+          python -m pip install -r week-5/requirements.txt
+          python -m pip install -r week-6/requirements.txt
+      - name: Validate Week 4 draft cards
+        run: python week-4/scripts/validate_cards.py
+      - name: Run Week 4, Week 5 and Week 6 tests
+        env:
+          PYTHONPATH: week-5/scripts:week-6/scripts
+        run: python -m pytest week-4/tests week-5/tests week-6/tests -q
+      - name: Lint Week 4, Week 5 and Week 6
+        run: python -m ruff check week-4/scripts week-4/tests week-5/scripts week-5/tests week-6/scripts week-6/tests
