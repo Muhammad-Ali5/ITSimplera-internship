@@ -1,10 +1,12 @@
 """Small dependency-free BM25 index for local lexical retrieval."""
 from __future__ import annotations
-import json, math, re
+import json
+import math
+import re
 from pathlib import Path
 from typing import Any
 
-TOKEN = re.compile(r"[\\w]+", re.UNICODE)
+TOKEN = re.compile(r"[\w]+", re.UNICODE)
 
 def tokenize(text: str) -> list[str]:
     return TOKEN.findall(text.casefold())

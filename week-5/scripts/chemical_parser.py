@@ -9,11 +9,11 @@ CHEMICAL_TERMS = (
     "acetamiprid", "difenoconazole", "tricyclazole", "validamycin",
 )
 DOSE_PATTERN = re.compile(
-    r"(?<!\\w)(\\d+(?:\\.\\d+)?\\s*(?:g|kg|mg|ml|l|litre|liter)"
-    r"(?:\\s*(?:/|per)\\s*(?:l|litre|liter|acre|ha|hectare))?)(?!\\w)",
+    r"(?<!\w)(\d+(?:\.\d+)?\s*(?:g|kg|mg|ml|l|litre|liter)"
+    r"(?:\s*(?:/|per)\s*(?:l|litre|liter|acre|ha|hectare))?)(?!\w)",
     re.IGNORECASE,
 )
-CONCENTRATION_PATTERN = re.compile(r"(?<!\\w)\\d+(?:\\.\\d+)?\\s*%(?!\\w)", re.I)
+CONCENTRATION_PATTERN = re.compile(r"(?<!\w)\d+(?:\.\d+)?\s*%(?!\w)", re.I)
 
 def extract_chemical_mentions(text: str, virus_disease_ids: set[str] | None = None,
                               disease_ids: set[str] | None = None) -> dict[str, Any]:
