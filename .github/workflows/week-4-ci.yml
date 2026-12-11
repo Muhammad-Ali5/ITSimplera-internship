@@ -1,0 +1,29 @@
+name: Week 4 CI
+
+on:
+  push:
+    branches:
+      - "week-4/**"
+    paths:
+      - "week-4/**"
+      - ".github/workflows/week-4-ci.yml"
+  pull_request:
+    paths:
+      - "week-4/**"
+      - ".github/workflows/week-4-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  validate-week-4:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependencies
+        run: python -m pip install --upgrade pip pytest
+      - name: Validate disease cards
+        run: python week-4/scripts/validate_cards.py
+      - name: Run Week 4 tests
+        run: python -m pytest week-4/tests -q
