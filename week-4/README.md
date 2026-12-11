@@ -1,20 +1,32 @@
 # Week 4: Knowledge Curation and Evidence Extraction
 
-**Official phase:** Days 16–20
+**Official phase:** Days 16–20  
+**Branch:** `week-4/knowledge-curation-evidence`
 
-The original internship brief defines Week 4 as knowledge-card curation. The earlier Regex extractor is retained as a candidate-evidence extraction utility, but it does not replace reviewed disease cards.
+Week 4 covers evidence-backed curation of 18 disease cards: six rice, six wheat and six cotton diseases.
 
-## Current contents
+## Files
 
-- `knowledge_cards/disease_cards.draft.json`: 18 structured draft shells.
-- `scripts/validate_cards.py`: checks card structure and evidence/review gates.
-- `tests/test_validate_cards.py`: tests those gates.
-- `scripts/regex_extract.py`: extracts candidate evidence from cleaned Week 3 page JSONL.
-- `data/extracted/disease_facts.jsonl`: candidate output; zero records can be valid for an input with no target disease mentions.
+- `knowledge_cards/disease_cards.draft.json`: 18 draft cards. Facts remain blank unless supported by inspected source material.
+- `scripts/validate_cards.py`: collection, schema, evidence-locator, chemical-safety and review validation.
+- `tests/test_validate_cards.py`: regression tests for the validation gates.
+- `data/ingestion_manifest.csv`: document-level ingestion audit. A source is counted only after the actual document is obtained and processed.
+- `data/evidence_index.jsonl`: one JSON object per extracted evidence item, including source ID and page/section locator.
+- `scripts/regex_extract.py`: retained candidate-evidence extraction utility.
 
 ## Evidence rules
 
-Do not fill factual fields from memory, search snippets or unreviewed source-register notes. Every factual claim needs a source ID and page/section locator. Scientific names and synonyms need at least two checked sources. Chemical entries need a dated current official registration/label source. Rice Tungro (R6) and Cotton Leaf Curl Disease (C1) must never be described as curable by fungicides or bactericides.
+1. Every factual claim must carry a source ID and page or section locator.
+2. Scientific names and synonyms require at least two checked sources before approval.
+3. Chemical entries require a dated, current official registration/label source. A source-register URL or an undated landing page is not proof of current registration.
+4. Rice Tungro (R6) and Cotton Leaf Curl Disease (C1) must not be described as curable by fungicides or bactericides.
+5. Drafts remain unapproved until a human reviewer, review date, source IDs and field-level evidence are recorded and unresolved questions are closed.
+
+## Ingestion status
+
+The source registers in Week 2 contain candidate records, including records marked `pending` or `in_review`. Those statuses are not proof that the original documents were downloaded, inspected and ingested. The ingestion manifest therefore starts empty. Do not claim the 40-source threshold until 40 document records have verifiable hashes and extraction status.
+
+No disease facts, page locators, reviewer identity or chemical registration details have been invented to fill the cards. Source inspection and human review remain required.
 
 ## Commands
 
@@ -23,17 +35,18 @@ python week-4/scripts/validate_cards.py
 python -m pytest week-4/tests -q
 ```
 
-The validator confirms draft structure only. It does not approve cards for retrieval.
+The validator checks draft readiness and evidence gates. A passing draft validation does not mean the card is approved for retrieval.
 
-## Acceptance
+## Acceptance checklist
 
-- [x] 18 disease-card draft shells created.
-- [x] Required sections represented.
-- [x] Evidence and chemical-safety approval gates added.
-- [ ] Inspect source documents and record page/section locators.
-- [ ] Populate facts only from inspected sources.
-- [ ] Review all 18 cards and record reviewer/date.
-- [ ] Confirm at least 40 sources actually ingested.
+- [x] 18 disease-card draft shells present.
+- [x] Evidence, chemical-safety and human-review gates enforced.
+- [x] Document ingestion manifest and evidence index formats created.
+- [ ] Inspect and ingest at least 40 genuine source documents.
+- [ ] Populate facts only from inspected sources and record page/section locators.
+- [ ] Verify scientific names and synonyms against at least two checked sources.
+- [ ] Verify chemical details against dated current official registration/label evidence.
+- [ ] Complete human review for all 18 cards.
 - [ ] Project-lead approval.
 
-**Week 4 remains partially complete until the review and ingestion gates are evidenced.**
+**Week 4 is not complete until every outstanding acceptance item is evidenced.**
