@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 EVALUATION_SCRIPTS = Path(__file__).resolve().parents[1] / "evaluation" / "scripts"
@@ -9,9 +9,9 @@ WEEK5 = Path(__file__).resolve().parents[2] / "week-5" / "scripts"
 sys.path[:0] = [str(SCRIPTS), str(EVALUATION_SCRIPTS), str(WEEK5)]
 
 from bm25_index import BM25Index
-from hybrid_retriever import HybridRetriever
-from evidence_gate import validate_citations
 from evaluate_smoke import evaluate
+from evidence_gate import validate_citations
+from hybrid_retriever import HybridRetriever
 
 
 def fixture():
