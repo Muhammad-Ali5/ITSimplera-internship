@@ -69,8 +69,8 @@ def main() -> None:
     args = parser.parse_args()
 
     import sys
-    scripts = Path(__file__).resolve().parents[1] / "scripts"
-    week5_scripts = Path(__file__).resolve().parents[2] / "week-5" / "scripts"
+    scripts = Path(__file__).resolve().parents[2] / "scripts"
+    week5_scripts = Path(__file__).resolve().parents[3] / "week-5" / "scripts"
     sys.path[:0] = [str(scripts), str(week5_scripts)]
     from bm25_index import BM25Index
     from hybrid_retriever import HybridRetriever
