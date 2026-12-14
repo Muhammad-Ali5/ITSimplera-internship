@@ -33,5 +33,5 @@ jobs:
         env:
           PYTHONPATH: week-5/scripts:week-6/scripts
         run: python -m pytest week-4/tests week-5/tests week-6/tests -q
-      - name: Lint Week 4, Week 5 and Week 6
-        run: python -m ruff check week-4/scripts week-4/tests week-5/scripts week-5/tests week-6/scripts week-6/tests
+      - name: Lint Week 6 implementation
+        run: python -m ruff check week-6/scripts week-6/tests

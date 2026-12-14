@@ -1,4 +1,4 @@
-"""Small service facade for API and smoke tests."""
+"""Service facade for the FastAPI and LangGraph workflow."""
 from __future__ import annotations
 
 from typing import Any
@@ -11,10 +11,12 @@ class RAGService:
         self.retriever = retriever
         self.graph = build_graph(retriever)
 
-    def ask(self, question: str) -> dict[str, Any]:
+    def ask(
+        self, question: str, *, filters: dict[str, Any] | None = None
+    ) -> dict[str, Any]:
         if not question.strip():
             raise ValueError("question must not be empty")
-        state = self.graph.invoke({"question": question.strip()})
+        state = self.graph.invoke({"question": question.strip(), "filters": filters or {}})
         return {
             "question": question.strip(),
             "answer": state["answer"],
