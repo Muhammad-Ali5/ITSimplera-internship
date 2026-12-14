@@ -4,8 +4,9 @@ from pathlib import Path
 import sys
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
+EVALUATION_SCRIPTS = Path(__file__).resolve().parents[1] / "evaluation" / "scripts"
 WEEK5 = Path(__file__).resolve().parents[2] / "week-5" / "scripts"
-sys.path[:0] = [str(SCRIPTS), str(WEEK5)]
+sys.path[:0] = [str(SCRIPTS), str(EVALUATION_SCRIPTS), str(WEEK5)]
 
 from bm25_index import BM25Index
 from hybrid_retriever import HybridRetriever
